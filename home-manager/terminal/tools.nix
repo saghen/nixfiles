@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 {
   # rust packages
   home.sessionPath = [ "$HOME/.config/cargo/bin" ];
@@ -20,6 +25,7 @@
     pulseaudio # utilities like pactl
     ast-grep # structural code search
     tokei # count LoC
+    glow # render markdown
 
     # agents
     llm-agents.claude-agent-acp
@@ -102,6 +108,9 @@
       '';
     };
   };
+
+  # stable path to pi's docs and examples for the pi skill in pi-config
+  home.file.".pi/agent/pkg".source = "${pkgs.llm-agents.pi}/libexec/pi";
 
   services = {
     ssh-agent.enable = true;
@@ -211,4 +220,19 @@
     # z for jumping between directories
     zoxide.enable = true;
   };
+
+  # drop left padding, use catppuccin-mocha theme
+  xdg.configFile."glow/style.json".text =
+    let
+      dark = lib.importJSON "${pkgs.glow.goModules}/charm.land/glamour/v2/styles/dark.json";
+    in
+    builtins.toJSON (
+      lib.recursiveUpdate (removeAttrs dark [ "code_block" ]) {
+        document.margin = 0;
+        code_block = {
+          margin = 2;
+          theme = "catppuccin-mocha";
+        };
+      }
+    );
 }
