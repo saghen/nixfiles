@@ -39,6 +39,16 @@
     options = config.machine.disks.root.options;
   };
 
+  # Games (unencrypted)
+  fileSystems."/home/saghen/games" = {
+    device = "/dev/disk/by-uuid/948d0ce5-656e-4673-ba68-b8395cac6c13";
+    fsType = "f2fs";
+    options = [
+      "noatime"
+      "nofail"
+    ];
+  };
+
   # Swap
   # NOTE: NixOS setup doesn't insert this luks device by default which leads to long boot times
   # while it waits for the disk to appear.
