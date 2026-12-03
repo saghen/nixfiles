@@ -16,63 +16,63 @@
         fish_greeting = "";
         starship_transient_prompt_func = "starship module directory && starship module character";
 
-        l = "eza";
-        n = "nvim";
+        l = "eza $argv";
+        n = "nvim $argv";
 
-        jcu = "journalctl --user -xeu";
-        jc = "journalctl -xeu";
+        jcu = "journalctl --user -xeu $argv";
+        jc = "journalctl -xeu $argv";
         hibernate = "systemctl hibernate";
 
         # kubectl
-        k = "kubectl";
-        kx = "kubectx";
-        kn = "kubens";
-        kg = "kubectl get";
-        kd = "kubectl describe";
-        kdel = "kubectl delete";
+        k = "kubectl $argv";
+        kx = "kubectx $argv";
+        kn = "kubens $argv";
+        kg = "kubectl get $argv";
+        kd = "kubectl describe $argv";
+        kdel = "kubectl delete $argv";
 
-        kgp = "kubectl get pod";
-        kgpw = "kubectl get pod -w";
-        kgpy = "kubectl get pod -o yaml";
-        kdp = "kubectl describe pod";
-        kdelp = "kubectl delete pod";
+        kgp = "kubectl get pod $argv";
+        kgpw = "kubectl get pod -w $argv";
+        kgpy = "kubectl get pod -o yaml $argv";
+        kdp = "kubectl describe pod $argv";
+        kdelp = "kubectl delete pod $argv";
 
-        kgs = "kubectl get services";
-        kgsy = "kubectl get services -o yaml";
-        kds = "kubectl describe service";
-        kdels = "kubectl delete service";
+        kgs = "kubectl get services $argv";
+        kgsy = "kubectl get services -o yaml $argv";
+        kds = "kubectl describe service $argv";
+        kdels = "kubectl delete service $argv";
 
-        kgr = "kubectl get replicaset";
-        kgry = "kubectl get replicaset -o yaml";
-        kdr = "kubectl describe replicaset";
-        kdelr = "kubectl delete replicaset";
+        kgr = "kubectl get replicaset $argv";
+        kgry = "kubectl get replicaset -o yaml $argv";
+        kdr = "kubectl describe replicaset $argv";
+        kdelr = "kubectl delete replicaset $argv";
 
-        kgd = "kubectl get deployment";
-        kgdy = "kubectl get deployment -o yaml";
-        kdd = "kubectl describe deployment";
-        kdeld = "kubectl delete deployment";
+        kgd = "kubectl get deployment $argv";
+        kgdy = "kubectl get deployment -o yaml $argv";
+        kdd = "kubectl describe deployment $argv";
+        kdeld = "kubectl delete deployment $argv";
 
-        kgss = "kubectl get statefulset";
-        kgssy = "kubectl get statefulset -o yaml";
-        kdss = "kubectl describe statefulset";
-        kdelss = "kubectl delete statefulset";
+        kgss = "kubectl get statefulset $argv";
+        kgssy = "kubectl get statefulset -o yaml $argv";
+        kdss = "kubectl describe statefulset $argv";
+        kdelss = "kubectl delete statefulset $argv";
 
-        kgcm = "kubectl get configmap";
-        kgcmy = "kubectl get configmap -o yaml";
-        kdcm = "kubectl describe configmap";
-        kdelcm = "kubectl delete configmap";
+        kgcm = "kubectl get configmap $argv";
+        kgcmy = "kubectl get configmap -o yaml $argv";
+        kdcm = "kubectl describe configmap $argv";
+        kdelcm = "kubectl delete configmap $argv";
 
-        kl = "kubectl logs";
-        klf = "kubectl logs -f";
-        klc = "kubectl logs --container";
-        klfc = "kubectl logs -f --container";
+        kl = "kubectl logs $argv";
+        klf = "kubectl logs -f $argv";
+        klc = "kubectl logs --container $argv";
+        klfc = "kubectl logs -f --container $argv";
 
         kubectl = "kubecolor $argv";
 
         # nix
-        nd = "nix develop";
-        nos = "nh os switch";
-        nob = "nh os boot";
+        nd = "nix develop $argv";
+        nos = "nh os switch $argv";
+        nob = "nh os boot $argv";
         nr = "nix run nixpkgs#$argv[1] $argv[2..-1]";
         ns = "nix-shell --run fish $argv";
         nsp = "nix-shell --run fish -p $argv";
@@ -104,7 +104,7 @@
               set out (${pkgs.llm-agents.pi}/bin/pi -p --offline --no-session --no-extensions -e builtin:mcp \
                   -e $HOME/code/personal/pi-config/extensions/atuin.ts \
                   --tools 'read,grep,find,ls,mcp__atuin__*' \
-                  --model openrouter/deepseek/deepseek-v4.1-flash --thinking low \
+                  --thinking low \
                   --system-prompt $HOME/code/personal/pi-config/ai.md \
                   -- $prompt </dev/null 2>$errlog | string collect)
               test -n "$out"; and break
@@ -126,7 +126,7 @@
           set -l text (string replace -r ":\s*\n$block_regex" . -- $out | string collect)
           set text (string replace -r $block_regex "" -- $text | string trim | string collect)
 
-          test -n "$text"; and echo $text | ${pkgs.glow}/bin/glow -s ~/.config/glow/style.json -w (math "min($COLUMNS, 100)") -
+          test -n "$text"; and echo $text | ${pkgs.bat}/bin/bat -l markdown -
         '';
       };
       shellAbbrs = {
