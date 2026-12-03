@@ -125,8 +125,8 @@ in
     ]
     ++ lib.optionals (!cfg.optimizePower) [
       { argv = [ "firefox-nightly" ]; }
-      { argv = [ "equibop" ]; }
-      { argv = [ "spotify" ]; }
+      { argv = [ "/home/saghen/.local/share/sunbird/sunbird" ]; } # TODO: replace with pkg on release
+      { argv = [ "spotifast" ]; }
     ];
 
     binds = {
@@ -155,9 +155,9 @@ in
       "XF86MonBrightnessUp".action.spawn = noctalia "brightness-up";
       "XF86MonBrightnessDown".action.spawn = noctalia "brightness-down";
 
-      "XF86AudioPlay".action.spawn-sh = "playerctl --player=spotify play-pause";
-      "XF86AudioNext".action.spawn-sh = "playerctl --player=spotify next";
-      "XF86AudioPrev".action.spawn-sh = "playerctl --player=spotify previous";
+      "XF86AudioPlay".action.spawn-sh = "playerctl --player=spotify,spotifast play-pause";
+      "XF86AudioNext".action.spawn-sh = "playerctl --player=spotify,spotifast next";
+      "XF86AudioPrev".action.spawn-sh = "playerctl --player=spotify,spotifast previous";
 
       "Mod+Left".action.focus-column-left = { };
       "Mod+Down".action.focus-window-down = { };
@@ -301,8 +301,8 @@ in
       }
       {
         matches = [
-          { app-id = "equibop"; }
-          { app-id = "spotify"; }
+          { app-id = "com.discord.libdiscord"; }
+          { app-id = "spotifast"; }
         ];
         open-on-output = lib.last config.machine.monitors;
         default-column-width.proportion = 0.5;

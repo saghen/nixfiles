@@ -8,13 +8,12 @@
   imports = [
     ./firefox
     ./thunderbird
-    ./spotify
     ./video.nix
   ];
   config = {
     home.packages = with pkgs; [
+      spotifast # spotify
       nautilus # File management
-      equibop # Discord with screen share and audio
       gnome-system-monitor # System resource monitor
       gparted # Disk management
       pavucontrol # GUI Volume mixer and device settings
