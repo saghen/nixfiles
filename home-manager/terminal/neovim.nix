@@ -1,21 +1,10 @@
 # Requires cloning nvim config manually
 # git clone https://github.com/saghen/nvim ~/.config/nvim
-{
-  inputs,
-  pkgs,
-  lib,
-  config,
-  ...
-}:
+{ inputs, pkgs, config, ... }:
 {
   home.sessionVariables.VISUAL = "nvim";
   home.sessionVariables.PAGER = "nvim +Man!";
   home.sessionVariables.SYSTEMD_PAGER = ""; # disable pager
-
-  sops.secrets.neovim = {
-    sopsFile = ../../keys/sops/neovim.yaml;
-    path = "${config.xdg.configHome}/nvim/lua/secrets.lua";
-  };
 
   programs.neovim = {
     enable = true;
@@ -28,45 +17,27 @@
 
     extraPackages = with pkgs; [
       tree-sitter
+      websocat # record mic
 
       # Luarocks
       lua51Packages.luarocks
       lua51Packages.lua
 
-      # Voice recording for gp.nvim
-      alsa-utils # for arecord
-      (sox.override { enableLame = true; })
-
-      ## LSPs, formatters, linters | NOTE: rust-analyzer is managed by fenix
+      ## LSPs, formatters, linters
+      # NOTE: rust-analyzer is managed by fenix
       efm-langserver
-      yaml-language-server
       gopls
-      # lua
       emmylua-ls
       stylua
-      # nix
       nil
       nixfmt
-      # python
       ruff
       ty
-      # web
       typescript
       prettierd
     ];
 
-    # for blink-tree
-    extraWrapperArgs = [
-      "--suffix"
-      "LD_LIBRARY_PATH"
-      ":"
-      "${lib.makeLibraryPath [ pkgs.libgit2 ]}"
-    ];
-
     initLua = ''
-      -- required for smart-open.nvim
-      vim.g.sqlite_clib_path = "${pkgs.sqlite.out}/lib/libsqlite3.so"
-
       vim.g.colors = {
         crust = "${config.colors.crust}",
         mantle = "${config.colors.mantle}",
@@ -128,11 +99,7 @@
         cyan = "${config.colors.cyan}",
       }
 
-      local success = pcall(require, 'secrets')
-      if not success then vim.notify('secrets.lua not found', vim.log.levels.ERROR) end
-
-      -- bootstrap lazy.nvim, lazyvim and my plugins
-      require('config.lazy')
+      require('tuque')
     '';
   };
 }
