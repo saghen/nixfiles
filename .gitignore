@@ -1,1 +1,4 @@
 result
+
+# Licensed fonts, installed manually to ~/.local/share/fonts
+nixos/fonts/berkeley*

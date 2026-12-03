@@ -11,7 +11,7 @@
       in
       {
         main = {
-          font = "Iosevka Custom Nerd Font:size=${
+          font = "monospace:width=extracondensed:size=${
             toString (builtins.floor (14 * config.machine.scalingFactor))
           }";
           line-height = "${toString (builtins.floor (30 * config.machine.scalingFactor))}px";
