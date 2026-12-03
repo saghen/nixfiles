@@ -3,6 +3,7 @@
 
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -37,9 +38,11 @@ let
       nvim "''${args[@]}"
   '';
 
+  wayshot = inputs.wayshot.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   screenshotRegion = pkgs.writeShellScriptBin "screenshot-region" ''
     mkdir -p ${config.xdg.userDirs.pictures}/screenshots/$(date +%Y)
-    ${lib.getExe pkgs.wayshot} --geometry-background-color 00000050 --geometry-foreground-color ffffffff --clipboard ${config.xdg.userDirs.pictures}/screenshots/$(date +%Y)/$(date +%Y-%m-%d_%H-%M-%S).png --geometry
+    ${lib.getExe wayshot} --silent --geometry-background-color 00000050 --geometry-foreground-color ffffffff --clipboard ${config.xdg.userDirs.pictures}/screenshots/$(date +%Y)/$(date +%Y-%m-%d_%H-%M-%S).png --geometry
   '';
 
   # tiny layer-shell client which covers an output with true black, so the OLED appears off
@@ -99,7 +102,12 @@ in
       xkb.options = "caps:super";
     };
     input.touchpad.natural-scroll = true;
-    gestures.hot-corners.enable = false;
+    gestures.hot-corners = {
+      top-left = false;
+      top-right = false;
+      bottom-left = false;
+      bottom-right = false;
+    };
 
     outputs = builtins.listToAttrs (
       lib.imap0 (i: name: {
@@ -306,6 +314,16 @@ in
         ];
         open-on-output = lib.last config.machine.monitors;
         default-column-width.proportion = 0.5;
+      }
+      # Chromium (Electron/CEF) scrolls a fixed 120px per wheel notch on Wayland, while on Windows
+      # it scrolls 100px x display scaling (150% for 4K 27"), i.e. 150px. Match Windows.
+      {
+        matches = map (app-id: { inherit app-id; }) [
+          "^(code|code-url-handler|codium|cursor)$"
+          "^(obsidian|Slack|signal|element|teams-for-linux)$"
+          "^(chromium-browser|chromium|google-chrome|brave-browser)$"
+        ];
+        scroll-factor = 1.25;
       }
       {
         matches = [

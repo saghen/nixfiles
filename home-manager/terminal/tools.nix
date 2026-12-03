@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  lib,
   ...
 }:
 {
@@ -25,7 +24,6 @@
     pulseaudio # utilities like pactl
     ast-grep # structural code search
     tokei # count LoC
-    glow # render markdown
 
     # agents
     llm-agents.claude-agent-acp
@@ -134,6 +132,7 @@
           User = "git";
           IdentityFile = "~/.ssh/id_github";
           IdentitiesOnly = true;
+          AddKeysToAgent = true;
         };
         "hf.co" = {
           HostName = "hf.co";
@@ -217,22 +216,18 @@
       ];
     };
 
+    # code highlighting
+    bat = {
+      enable = true;
+      config = {
+        paging = "never";
+        theme = "TwoDark";
+        style = "plain";
+        color = "always";
+      };
+    };
+
     # z for jumping between directories
     zoxide.enable = true;
   };
-
-  # drop left padding, use catppuccin-mocha theme
-  xdg.configFile."glow/style.json".text =
-    let
-      dark = lib.importJSON "${pkgs.glow.goModules}/charm.land/glamour/v2/styles/dark.json";
-    in
-    builtins.toJSON (
-      lib.recursiveUpdate (removeAttrs dark [ "code_block" ]) {
-        document.margin = 0;
-        code_block = {
-          margin = 2;
-          theme = "catppuccin-mocha";
-        };
-      }
-    );
 }

@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   services.pipewire = {
     enable = true;
@@ -29,20 +29,18 @@
     };
   };
 
-  # disable applications changing volume
-  environment.etc."wireplumber/main.lua.d/51-disable-mic-volume.lua".text = ''
-    rule = {
-      matches = {
-        {
-          { "node.name", "matches", "alsa_input.*" },
-        },
-      },
-      apply_properties = {
-        ["node.param.Props"] = "{ softVolumes: false }",
-      },
-    }
-
-    table.insert(alsa_monitor.rules, rule)
-  '';
+  # Disable software volume on the mic so applications cannot change its level
+  services.pipewire.wireplumber.extraConfig."51-disable-mic-volume" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "node.name" = "~alsa_input.*"; } ];
+        actions = {
+          update-props = {
+            "node.param.Props" = "{ softVolumes: false }";
+          };
+        };
+      }
+    ];
+  };
 
 }
