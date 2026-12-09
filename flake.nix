@@ -37,6 +37,9 @@
 
     wayshot.url = "github:waycrate/wayshot";
     wayshot.inputs.nixpkgs.follows = "nixpkgs";
+
+    spotifast.url = "github:crmne/spotifast";
+    spotifast.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

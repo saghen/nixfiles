@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  inputs,
   ...
 }:
 {
@@ -12,7 +13,7 @@
   ];
   config = {
     home.packages = with pkgs; [
-      spotifast # spotify
+      inputs.spotifast.packages.${stdenv.hostPlatform.system}.default # spotify
       nautilus # File management
       gnome-system-monitor # System resource monitor
       gparted # Disk management
