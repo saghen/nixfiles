@@ -26,11 +26,6 @@ let
       exit
     fi
 
-    mkdir -p "$XDG_RUNTIME_DIR/tuque"
-    sock="$XDG_RUNTIME_DIR/tuque/''${HOME//\//%}.sock"
-    args=(--listen "$sock" "+silent detach!")
-    [ -S "$sock" ] && args=(--server "$sock" --remote-ui)
-
     exec foot \
       -o colors.foreground=${builtins.substring 1 6 colors.subtext-1} \
       -o pad=0x0 \
