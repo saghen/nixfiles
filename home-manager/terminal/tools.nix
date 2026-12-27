@@ -154,22 +154,6 @@
     git = {
       enable = true;
       lfs.enable = true;
-      maintenance = {
-        enable = true;
-        repositories =
-          let
-            root = "${config.home.homeDirectory}/code";
-            repos = [
-              "nvim/blink.cmp"
-              "nvim/blink.pairs"
-              "nvim/blink.indent"
-              "nvim/tuque"
-              "personal/frizbee"
-              "personal/limbo"
-            ];
-          in
-          map (path: "${root}/${path}") repos;
-      };
       signing = {
         signByDefault = true;
         key = "A8F94F230A4470B1";
